@@ -88,3 +88,25 @@ Los guards solo mejoran la navegación; la autorización real la hace el backend
   - Tipos: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `style`.
   - Scopes: `checkin`, `reservas`, `pagos`, `tracking`, `administracion`, `reportes`, `cuentas`, `busqueda`, `integracion`, `core`.
 - **Idioma:** nombres de dominio en español, igual que en el backend.
+
+## 7. Módulo Reserva (flujo de compra)
+
+Rutas (`src/router/index.ts`): `/reserva/vuelo` → `/reserva/pasajeros` → `/reserva/asientos` → `/reserva/equipaje` → `/reserva/resumen` → pasarela de pago → `/reserva/confirmacion/:idReserva`. Cada paso exige haber completado el anterior (guard por `meta.pasoReserva`).
+
+| Pieza | Dónde |
+|---|---|
+| Vistas | `src/views/reserva/` |
+| Componentes (stepper + contador, resumen lateral, mapa de asientos, modal de cambio de precio) | `src/components/reserva/` |
+| Estado del flujo (persiste en `sessionStorage`) | `src/stores/reserva.ts` |
+| Llamadas al backend (contratos 1 al 11 y 16 de RESERVA, más la boleta de PAGOS) | `src/api/reserva.ts` |
+| Tipos (espejo de `dto/reserva`) | `src/types/reserva.ts` |
+
+**Cómo funciona.** El backend es la fuente de verdad: el total, los asientos y los servicios que se muestran son los que devuelve el servidor, y la compra se retiene hasta `expiraEn` (15 min por defecto). Invitados: `POST /reservas` entrega un `compraToken` que se envía como `X-Compra-Token` (queda en `sessionStorage`). Con sesión iniciada basta el JWT.
+
+**Entrada desde Búsqueda.** Al elegir vuelo y tarifa, navegar a:
+
+    /reserva/vuelo?tramos=12:ECONOMY,15:ECONOMY:VUELTA&pack=Light&adultos=2&ninos=1&bebes=0[&alternativaId=...]
+
+`tramos` = lista de `tramoId:CABINA[:SENTIDO]` (tramoId = id del vuelo). Esa pantalla crea la reserva. También se puede llamar a `useReservaStore().iniciar(seleccion)` (tipo `SeleccionVuelo`, que admite `ciudades` para mostrar "SCL · Santiago").
+
+**Pagos.** `POST /reservas/{id}/pago` devuelve `urlPago`; el front redirige ahí. PAGOS debe volver a `/reserva/confirmacion/:idReserva` y avisar a RESERVA con `POST /internas/reservas/{id}/resultado-pago`. Mientras `urlPago` sea `null` (implementación provisional) se llega directo a la confirmación, que consulta cada 5 s hasta que la reserva pase a `CONFIRMADA`.

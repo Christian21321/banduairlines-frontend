@@ -6,6 +6,7 @@ import router from './router'
 import { configurarExpiracionSesion } from './api/http'
 import { useSesionStore } from './stores/sesion'
 import './assets/base.css'
+import './assets/reserva.css'
 
 const app = createApp(App)
 

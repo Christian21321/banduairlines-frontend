@@ -1,0 +1,246 @@
+/* Estilos compartidos del flujo de reserva (Comprar vuelo → Confirmación). */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.fondo-flujo {
+  background: var(--bandu-fondo-flujo);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  padding: 1.25rem 1rem 3rem;
+  min-height: 100%;
+}
+
+.flujo {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.flujo-angosto {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.flujo-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .flujo-columnas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flujo-titulo {
+  margin: 2rem 0 0.25rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.flujo-subtitulo {
+  margin: 0 0 1.25rem;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.panel {
+  background: #fff;
+  border-radius: var(--bandu-radio-panel);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.panel-enfocado {
+  border: 1.5px solid var(--bandu-azul);
+}
+
+.acciones-flujo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+/* Botones en píldora */
+.boton-azul,
+.boton-borde {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1.5px solid var(--bandu-azul);
+}
+
+.boton-azul {
+  background: var(--bandu-azul);
+  color: #fff;
+}
+
+.boton-azul:hover:not(:disabled) {
+  background: var(--bandu-azul-oscuro);
+}
+
+.boton-borde {
+  background: #fff;
+  color: var(--bandu-azul);
+}
+
+.boton-borde:hover:not(:disabled) {
+  background: var(--bandu-azul-suave);
+}
+
+.boton-azul:disabled,
+.boton-borde:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.boton-azul:focus-visible,
+.boton-borde:focus-visible,
+.enlace-subrayado:focus-visible {
+  outline: 3px solid #7aa4ee;
+  outline-offset: 2px;
+}
+
+.enlace-subrayado {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--bandu-azul);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Etiquetas */
+.etiqueta {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.etiqueta-verde {
+  background: var(--bandu-verde-suave);
+  color: #14301a;
+}
+
+.etiqueta-amarilla {
+  background: var(--bandu-amarillo-suave);
+  color: #4a3a00;
+}
+
+/* Campos de formulario con línea inferior (estilo Figma) */
+.campo {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.72rem;
+  color: var(--color-texto-suave);
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 0.35rem 0;
+  border: none;
+  border-bottom: 1.5px solid #3a3a3c;
+  background: transparent;
+  color: #1d1d1f;
+  font-size: 0.85rem;
+  border-radius: 0;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-bottom-color: var(--bandu-azul);
+  box-shadow: 0 2px 0 0 var(--bandu-azul);
+}
+
+.campo-error > span {
+  color: var(--bandu-rojo);
+}
+
+.campo-error input,
+.campo-error select {
+  border-bottom-color: var(--bandu-rojo);
+}
+
+.mensaje-campo {
+  font-size: 0.72rem;
+  color: var(--bandu-rojo);
+}
+
+.ayuda-campo {
+  font-size: 0.72rem;
+  color: var(--color-texto-suave);
+}
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  .fila-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Avisos */
+.aviso {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.82rem;
+}
+
+.aviso-info {
+  background: #e3edfb;
+  color: #123a7a;
+}
+
+.aviso-exito {
+  background: var(--bandu-verde-suave);
+  color: #14301a;
+}
+
+.aviso-alerta {
+  background: var(--bandu-amarillo-suave);
+  color: #4a3a00;
+}
+
+.aviso-error {
+  background: var(--bandu-rojo-suave);
+  color: #6b1212;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

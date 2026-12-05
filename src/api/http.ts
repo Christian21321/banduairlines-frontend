@@ -26,6 +26,8 @@ export interface OpcionesPeticion {
   query?: Consulta
   /** Enviar el JWT de acceso. Por defecto `true`. */
   autenticada?: boolean
+  /** Cabeceras extra (p. ej. `X-Compra-Token` de la compra de un invitado). */
+  headers?: Record<string, string>
   signal?: AbortSignal
 }
 
@@ -59,7 +61,7 @@ async function leerCuerpo(respuesta: Response): Promise<unknown> {
 
 async function ejecutar(ruta: string, opciones: OpcionesPeticion): Promise<Response> {
   const { method = 'GET', body, query, autenticada = true, signal } = opciones
-  const headers = new Headers({ Accept: 'application/json' })
+  const headers = new Headers({ Accept: 'application/json', ...opciones.headers })
   if (body !== undefined) headers.set('Content-Type', 'application/json')
 
   const credenciales = autenticada ? leerCredenciales() : null
@@ -125,6 +127,17 @@ export async function peticion<T>(ruta: string, opciones: OpcionesPeticion = {})
     throw new ErrorApi(respuesta.status, error)
   }
   return cuerpo as T
+}
+
+/** Descarga un archivo binario (p. ej. un PDF) con las mismas credenciales que `peticion`. */
+export async function descargarArchivo(ruta: string, opciones: OpcionesSinCuerpo = {}): Promise<Blob> {
+  const respuesta = await ejecutar(ruta, { ...opciones, method: 'GET' })
+  if (!respuesta.ok) {
+    const cuerpo = await leerCuerpo(respuesta)
+    const error = cuerpo !== null && typeof cuerpo === 'object' ? (cuerpo as Partial<ApiError>) : null
+    throw new ErrorApi(respuesta.status, error)
+  }
+  return respuesta.blob()
 }
 
 export const api = {
