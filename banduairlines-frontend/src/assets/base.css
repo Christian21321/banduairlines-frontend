@@ -1,0 +1,107 @@
+:root {
+  --color-primario: #0b4f8a;
+  --color-primario-oscuro: #083a66;
+  --color-texto: #1d2733;
+  --color-texto-suave: #5b6675;
+  --color-fondo: #f5f7fa;
+  --color-superficie: #ffffff;
+  --color-borde: #d8dee6;
+  --color-error: #b42318;
+  --color-exito: #1a7f37;
+  --radio: 8px;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+.boton {
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: var(--radio);
+  background: var(--color-primario);
+  color: #fff;
+  cursor: pointer;
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--color-primario-oscuro);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tarjeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+}
+
+.error {
+  color: var(--color-error);
+}
+
+/* ---- Marca BanduAirlines (según Figma). Aditivo: no cambia los tokens de arriba. ---- */
+:root {
+  --bandu-azul: #0a44a8;
+  --bandu-azul-oscuro: #08357f;
+  --bandu-azul-suave: #e6eefb;
+  --bandu-fondo-flujo: #d9d9d9;
+  --bandu-verde-suave: #c3f5c0;
+  --bandu-verde-texto: #1a5c28;
+  --bandu-amarillo-suave: #fde9a8;
+  --bandu-rojo: #d3302f;
+  --bandu-rojo-suave: #fdc9cb;
+  --bandu-radio-panel: 16px;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#app > main {
+  flex: 1;
+}
+
+/* Páginas a todo el ancho (el flujo de reserva maneja su propio contenedor y fondo). */
+.principal-completo {
+  width: 100%;
+}
